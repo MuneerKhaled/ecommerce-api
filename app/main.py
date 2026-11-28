@@ -13,28 +13,31 @@ app = FastAPI(
     title="E-Commerce API",
     description="API for managing products in an online store",
     version="1.2.0",
+    docs_url="/docs",
+    redoc_url="/redoc",
 )
 
 
 # Include product routes
 app.include_router(
     products.router,
-    prefix="/api/products",
+    prefix="/api",
     tags=["Products"]
 )
 
 
-# Home endpoint
-@app.get("/")
+# Main endpoint
+@app.get("/", tags=["General"])
 def home():
     return {
-        "message": "Welcome to E-Commerce API",
+        "message": "E-Commerce API is online",
+        "version": "1.2.0",
         "status": "success"
     }
 
 
-# Health check endpoint
-@app.get("/health")
+# API status endpoint
+@app.get("/health", tags=["General"])
 def health():
     return {
         "service": "E-Commerce API",
