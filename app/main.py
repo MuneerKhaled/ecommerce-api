@@ -1,3 +1,4 @@
+
 from fastapi import FastAPI
 
 from .database import Base, engine
@@ -11,14 +12,14 @@ Base.metadata.create_all(bind=engine)
 # Create FastAPI application
 app = FastAPI(
     title="E-Commerce API",
-    description="API for managing products in an online store",
+    description="RESTful API for managing products in an online store",
     version="1.2.0",
     docs_url="/docs",
     redoc_url="/redoc",
 )
 
 
-# Include product routes
+# Register product routes
 app.include_router(
     products.router,
     prefix="/api",
@@ -26,20 +27,20 @@ app.include_router(
 )
 
 
-# Main endpoint
+# Root endpoint
 @app.get("/", tags=["General"])
 def home():
     return {
-        "message": "E-Commerce API is online",
+        "message": "Welcome to E-Commerce API",
         "version": "1.2.0",
         "status": "success"
     }
 
 
-# API status endpoint
+# Health check endpoint
 @app.get("/health", tags=["General"])
 def health():
     return {
         "service": "E-Commerce API",
-        "status": "operational"
+        "status": "healthy"
     }
