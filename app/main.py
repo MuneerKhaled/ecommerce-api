@@ -1,7 +1,8 @@
+
 from fastapi import FastAPI
 
 from .database import Base, engine
-from .routers import products
+from .routers import users, products
 
 
 # Create database tables
@@ -11,14 +12,20 @@ Base.metadata.create_all(bind=engine)
 # Create FastAPI application
 app = FastAPI(
     title="E-Commerce API",
-    description="API for managing products in an online store",
-    version="1.2.0",
+    description="Backend API for an online shopping platform",
+    version="1.3.0",
     docs_url="/docs",
     redoc_url="/redoc",
 )
 
 
-# Include product routes
+# Include routers
+app.include_router(
+    users.router,
+    prefix="/api",
+    tags=["Users"]
+)
+
 app.include_router(
     products.router,
     prefix="/api",
@@ -26,20 +33,20 @@ app.include_router(
 )
 
 
-# Main endpoint
+# Home endpoint
 @app.get("/", tags=["General"])
 def home():
     return {
-        "message": "E-Commerce API is online",
-        "version": "1.2.0",
+        "message": "Welcome to E-Commerce API",
+        "version": "1.3.0",
         "status": "success"
     }
 
 
-# API status endpoint
+# Health check endpoint
 @app.get("/health", tags=["General"])
 def health():
     return {
         "service": "E-Commerce API",
-        "status": "operational"
+        "status": "healthy"
     }
